@@ -43,12 +43,12 @@
         };
 
         if (allowedTargetOrigins === '*') {
-            window.parent.postMessage(message, '*');
+            window.top.postMessage(message, '*');
             return;
         }
 
         for (var i = 0; i < allowedTargetOrigins.length; i++) {
-            window.parent.postMessage(message, allowedTargetOrigins[i].origin);
+            window.top.postMessage(message, allowedTargetOrigins[i].origin);
         }
     };
 })();
